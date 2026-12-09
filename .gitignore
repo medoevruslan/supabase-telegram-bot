@@ -1,0 +1,16 @@
+# Supabase local state
+.temp/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Deno cache and local metadata
+.deno/
+
+# macOS
+.DS_Store
