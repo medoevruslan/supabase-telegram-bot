@@ -5,13 +5,6 @@ import { config } from "../../src/config.mjs";
 
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {
-    if (req.method !== "POST") {
-      return Response.json(
-        { ok: false, error: "Method not allowed" },
-        { status: 405, headers: { Allow: "POST" } },
-      );
-    }
-
     const telegramToken = config.telegramToken;
     const webhookSecret = config.telegramWebhookSecret;
 

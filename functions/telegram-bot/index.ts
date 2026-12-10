@@ -2,6 +2,7 @@
 import "jsr:@supabase/functions-js@^2.120.0/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
 import { telegramCommandRouter } from "../../src/presentation/telegram/command-router.mjs";
+import { config } from "../../src/config.mjs";
 
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {
@@ -11,7 +12,14 @@ export default {
       return Response.json({ ok: false, error: "Not Found" }, { status: 404 });
     }
 
-    const expectedSecret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
+    if (req.method !== "POST") {
+      return Response.json(
+        { ok: false, error: "Method not allowed" },
+        { status: 405, headers: { Allow: "POST" } },
+      );
+    }
+
+    const expectedSecret = config.telegramWebhookSecret;
     const receivedSecret = req.headers.get("X-Telegram-Bot-Api-Secret-Token");
 
     if (!expectedSecret || receivedSecret !== expectedSecret) {
