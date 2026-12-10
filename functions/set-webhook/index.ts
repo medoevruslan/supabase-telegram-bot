@@ -1,6 +1,7 @@
 // Setup type definitions for built-in Supabase Runtime APIs
 import "jsr:@supabase/functions-js@^2.120.0/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
+import { config } from "../../src/config.mjs";
 
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {
@@ -11,8 +12,8 @@ export default {
       );
     }
 
-    const telegramToken = Deno.env.get("TELEGRAM_TOKEN");
-    const webhookSecret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
+    const telegramToken = config.telegramToken;
+    const webhookSecret = config.telegramWebhookSecret;
 
     if (!telegramToken) {
       return Response.json(
@@ -28,7 +29,7 @@ export default {
       );
     }
 
-    const webhookUrl = Deno.env.get("TELEGRAM_WEBHOOK_URL");
+    const webhookUrl = config.telegramWebhookUrl;
 
     if (typeof webhookUrl !== "string" || !webhookUrl.trim()) {
       return Response.json(

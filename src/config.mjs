@@ -13,6 +13,7 @@ const getEnv = (name) => {
 export const config = {
   telegramToken: getEnv("TELEGRAM_TOKEN"),
   telegramWebhookSecret: getEnv("TELEGRAM_WEBHOOK_SECRET"),
+  telegramWebhookUrl: getEnv("TELEGRAM_WEBHOOK_URL"),
   weatherApiKey: getEnv("WEATHER_API_KEY"),
   port: Number(getEnv("PORT") ?? 3002),
   webhookUrl: getEnv("WEBHOOK_URL"),
