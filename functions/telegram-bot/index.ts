@@ -7,11 +7,6 @@ import { config } from "../../src/config.mjs";
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {
     const url = new URL(req.url);
-
-    if (!url.pathname.endsWith("/webhook")) {
-      return Response.json({ ok: false, error: "Not Found" }, { status: 404 });
-    }
-
     if (req.method !== "POST") {
       return Response.json(
         { ok: false, error: "Method not allowed" },
