@@ -47,7 +47,7 @@ export default {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           url: webhookUrl.trim(),
-          { secret_token: webhookSecret }}),
+          secret_token: webhookSecret,
         }),
       },
     );
