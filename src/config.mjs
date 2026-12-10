@@ -1,7 +1,19 @@
+const getEnv = (name) => {
+  if (typeof Deno !== "undefined") {
+    return Deno.env.get(name) ?? undefined;
+  }
+
+  if (typeof process !== "undefined") {
+    return process.env[name];
+  }
+
+  return undefined;
+};
+
 export const config = {
-  telegramToken: process.env.TELEGRAM_TOKEN,
-  telegramWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET,
-  weatherApiKey: process.env.WEATHER_API_KEY,
-  port: Number(process.env.PORT ?? 3002),
-  webhookUrl: process.env.WEBHOOK_URL,
+  telegramToken: getEnv("TELEGRAM_TOKEN"),
+  telegramWebhookSecret: getEnv("TELEGRAM_WEBHOOK_SECRET"),
+  weatherApiKey: getEnv("WEATHER_API_KEY"),
+  port: Number(getEnv("PORT") ?? 3002),
+  webhookUrl: getEnv("WEBHOOK_URL"),
 };

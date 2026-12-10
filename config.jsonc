@@ -9,6 +9,9 @@
   "functions": {
     "echo": {
       "verify_jwt": false
+    },
+    "telegram-bot": {
+      "verify_jwt": false
     }
   },
 

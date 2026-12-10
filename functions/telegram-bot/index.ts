@@ -1,28 +1,63 @@
 // Setup type definitions for built-in Supabase Runtime APIs
 import "jsr:@supabase/functions-js@^2.120.0/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
+import { telegramCommandRouter } from "../../src/presentation/telegram/command-router.mjs";
 
 export default {
-  fetch: withSupabase({ auth: "none" }, async () => {
-    telegramWebhookRouter.post("/webhook", async (c) => {
-      const expectedSecret = config.telegramWebhookSecret;
-      const receivedSecret = c.req.header("X-Telegram-Bot-Api-Secret-Token");
+  fetch: withSupabase(
+    { auth: "none" },
+    async (req) => {
+      const url = new URL(req.url);
 
-      if (!expectedSecret || receivedSecret !== expectedSecret) {
-        return c.json({ ok: false, error: "Unauthorized" }, 401);
+      if (!url.pathname.endsWith("/webhook")) {
+        return Response.json(
+          { ok: false, error: "Not Found" },
+          { status: 404 },
+        );
       }
 
-      const update = await c.req.json();
+      if (req.method !== "POST") {
+        return Response.json(
+          { ok: false, error: "Method not allowed" },
+          { status: 405, headers: { Allow: "POST" } },
+        );
+      }
 
-      console.log("Telegram update received:", update.update_id ?? "unknown");
+      const expectedSecret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
+      const receivedSecret = req.headers.get(
+        "X-Telegram-Bot-Api-Secret-Token",
+      );
+
+      if (!expectedSecret || receivedSecret !== expectedSecret) {
+        return Response.json(
+          { ok: false, error: "Unauthorized" },
+          { status: 401 },
+        );
+      }
+
+      let update;
+      try {
+        update = await req.json();
+      } catch {
+        return Response.json(
+          { ok: false, error: "Invalid JSON" },
+          { status: 400 },
+        );
+      }
+
+      console.log(
+        "Telegram update received:",
+        update?.update_id ?? "unknown",
+      );
 
       try {
         await telegramCommandRouter.execute(update);
       } catch (error) {
-        console.error("Failed to process Telegram update:", error.message);
+        const message = error instanceof Error ? error.message : String(error);
+        console.error("Failed to process Telegram update:", message);
       }
 
-      return c.json({ ok: true });
-    });
-  }),
+      return Response.json({ ok: true });
+    },
+  ),
 };
