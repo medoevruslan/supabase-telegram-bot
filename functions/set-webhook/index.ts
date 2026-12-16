@@ -2,37 +2,16 @@
 import "jsr:@supabase/functions-js@^2.120.0/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
 import { config } from "../../src/config.mjs";
+import { validateConfig } from "../../src/utils/validate-config.mjs";
+
+validateConfig(config);
 
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {
     const telegramToken = config.telegramToken;
     const webhookSecret = config.telegramWebhookSecret;
 
-    if (!telegramToken) {
-      return Response.json(
-        { ok: false, error: "TELEGRAM_TOKEN is not configured" },
-        { status: 500 },
-      );
-    }
-
-    if (!webhookSecret) {
-      return Response.json(
-        { ok: false, error: "TELEGRAM_WEBHOOK_SECRET is not configured" },
-        { status: 500 },
-      );
-    }
-
-    const webhookUrl = config.telegramWebhookUrl;
-
-    if (typeof webhookUrl !== "string" || !webhookUrl.trim()) {
-      return Response.json(
-        {
-          ok: false,
-          error: "TELEGRAM_WEBHOOK_URL is not configured",
-        },
-        { status: 400 },
-      );
-    }
+    const webhookUrl = config.telegramWebhookUrl + "/functions/v1/telegram-bot";
 
     const telegramResponse = await fetch(
       `https://api.telegram.org/bot${telegramToken}/setWebhook`,

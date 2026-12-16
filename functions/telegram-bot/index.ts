@@ -3,6 +3,9 @@ import "jsr:@supabase/functions-js@^2.120.0/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
 import { telegramCommandRouter } from "../../src/presentation/telegram/command-router.mjs";
 import { config } from "../../src/config.mjs";
+import { validateConfig } from "../../src/utils/validate-config.mjs";
+
+validateConfig(config);
 
 export default {
   fetch: withSupabase({ auth: "none" }, async (req) => {

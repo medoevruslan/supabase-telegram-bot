@@ -1,0 +1,56 @@
+{
+  "tasks": {
+    "start": {
+      "description": "Start local Supabase in a minimal configuration (Postgres, Kong, Auth, Studio, Edge Runtime)",
+      "command": "supabase start -x realtime,storage-api,imgproxy,postgrest,mailpit"
+    },
+    "stop": {
+      "description": "Stop local Supabase",
+      "command": "supabase stop"
+    },
+    "status": {
+      "description": "Show local Supabase URLs and keys",
+      "command": "supabase status"
+    },
+    "serve": {
+      "description": "Serve Edge Functions (telegram-bot, set-webhook) with hot reload, using variables from functions/.env",
+      "command": "supabase functions serve --env-file functions/.env"
+    },
+    "tunnel": {
+      "description": "Open a public HTTPS tunnel (cloudflared) to the local API on :54321. Copy the printed https://*.trycloudflare.com URL",
+      "command": "cloudflared tunnel --url http://127.0.0.1:54321"
+    },
+     "tunnel:ngrok": {
+      "description": "Open a public HTTPS tunnel (ngrok) to the local API on :54321. Copy the printed https://*.ngrok-free.app URL and append /functions/v1/telegram-bot",
+      "command": "ngrok http 54321"
+    },
+    "webhook": {
+      "description": "Register the Telegram webhook by calling the set-webhook function. First set TELEGRAM_WEBHOOK_URL in functions/.env to <tunnel URL>/functions/v1/telegram-bot",
+      "command": "curl -sS -X POST http://127.0.0.1:54321/functions/v1/set-webhook"
+    },
+    "dev": {
+      "description": "Start Supabase, then serve Edge Functions (run the tunnel separately: deno task tunnel)",
+      "dependencies": [
+        "start"
+      ],
+      "command": "deno task serve"
+    }
+  },
+  "lint": {
+    "include": [
+      "functions/",
+      "src/"
+    ]
+  },
+  "fmt": {
+    "include": [
+      "functions/",
+      "src/"
+    ],
+    "semiColons": true
+  },
+  "exclude": [
+    ".temp/",
+    ".branches/"
+  ]
+}
