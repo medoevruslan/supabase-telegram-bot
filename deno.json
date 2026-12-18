@@ -21,19 +21,16 @@
       "command": "cloudflared tunnel --url http://127.0.0.1:54321"
     },
      "tunnel:ngrok": {
-      "description": "Open a public HTTPS tunnel (ngrok) to the local API on :54321. Copy the printed https://*.ngrok-free.app URL and append /functions/v1/telegram-bot",
+      "description": "Open a public HTTPS tunnel (ngrok) to the local API on :54321. Copy the printed https://*.ngrok-free.app URL",
       "command": "ngrok http 54321"
     },
     "webhook": {
-      "description": "Register the Telegram webhook by calling the set-webhook function. First set TELEGRAM_WEBHOOK_URL in functions/.env to <tunnel URL>/functions/v1/telegram-bot",
+      "description": "Register the Telegram webhook by calling the set-webhook function. First set TELEGRAM_WEBHOOK_URL in functions/.env to the tunnel base URL (set-webhook appends /functions/v1/telegram-bot)",
       "command": "curl -sS -X POST http://127.0.0.1:54321/functions/v1/set-webhook"
     },
     "dev": {
-      "description": "Start Supabase, then serve Edge Functions (run the tunnel separately: deno task tunnel)",
-      "dependencies": [
-        "start"
-      ],
-      "command": "deno task serve"
+      "description": "Run everything: start Supabase, open a tunnel (ngrok by default, TUNNEL=cloudflared to switch), write the webhook URL to functions/.env, serve Edge Functions and register the Telegram webhook. Ctrl+C stops the tunnel and functions",
+      "command": "deno run --allow-net --allow-read=functions --allow-write=functions --allow-env --allow-run=deno,supabase,docker,ngrok,cloudflared scripts/dev.ts"
     }
   },
   "lint": {
