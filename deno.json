@@ -2,7 +2,7 @@
   "tasks": {
     "start": {
       "description": "Start local Supabase in a minimal configuration (Postgres, Kong, Auth, Studio, Edge Runtime)",
-      "command": "supabase start -x realtime,storage-api,imgproxy,postgrest,mailpit"
+      "command": "supabase start -x realtime,storage-api,imgproxy,mailpit"
     },
     "stop": {
       "description": "Stop local Supabase",
