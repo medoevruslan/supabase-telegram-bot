@@ -12,6 +12,9 @@
     },
      "set-webhook": {
       "verify_jwt": false
+    },
+    "get-messages": {
+      "verify_jwt": false
     }
   },
 
