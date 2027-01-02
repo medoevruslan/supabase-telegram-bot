@@ -1,5 +1,5 @@
 insert into telegram_messages
-    (telegram_message_id, telegram_chat_id, message, sent_at, telegram_user_id, username, first_name, last_name)
+    (message_id, chat_id, message, sent_at, user_id, username, first_name, last_name)
 values
     (1, 100000001, 'Hello!', '2026-12-20 09:00:00+00', 200000001, 'alice_k', 'Alice', 'Kim'),
     (2, 100000001, 'How are you?', '2026-12-20 09:01:30+00', 200000001, 'alice_k', 'Alice', 'Kim'),

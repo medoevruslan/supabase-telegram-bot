@@ -1,10 +1,10 @@
 CREATE TABLE "public"."telegram_messages" (
   "id"                  bigint                   GENERATED ALWAYS AS IDENTITY NOT NULL,
-  "telegram_message_id" bigint                   NOT NULL,
-  "telegram_chat_id"    bigint                   NOT NULL,
+  "message_id" bigint                   NOT NULL,
+  "chat_id"    bigint                   NOT NULL,
   "message"             text,
   "sent_at"             timestamp with time zone NOT NULL,
-  "telegram_user_id"    bigint,
+  "user_id"    bigint,
   "username"            text,
   "first_name"          text,
   "last_name"           text,
