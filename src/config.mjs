@@ -15,6 +15,7 @@ export const config = {
   telegramWebhookSecret: getEnv("TELEGRAM_WEBHOOK_SECRET"),
   telegramWebhookUrl: getEnv("TELEGRAM_WEBHOOK_URL"),
   weatherApiKey: getEnv("WEATHER_API_KEY"),
-  databaseUrl: getEnv("SUPABASE_DB_URL"),
+  supabaseUrl: getEnv("SUPABASE_URL"),
+  supabaseServiceRoleKey: getEnv("SUPABASE_SERVICE_ROLE_KEY"),
   port: Number(getEnv("PORT") ?? 3002),
 };

@@ -1,4 +1,3 @@
-import pg from "npm:pg";
 import { config } from "../config.mjs";
 
 export const getTelegramMessages = async ({
@@ -10,35 +9,33 @@ export const getTelegramMessages = async ({
   limit,
   offset,
 } = {}) => {
-  const conditions = [];
-  const values = [];
+  const query = new URLSearchParams({ select: "*" });
 
-  const addCondition = (column, operator, value) => {
-    if (value === undefined) return;
-    values.push(value);
-    conditions.push(`${column} ${operator} $${values.length}`);
-  };
+  if (chatId !== undefined) query.append("telegram_chat_id", `eq.${chatId}`);
+  if (userId !== undefined) query.append("telegram_user_id", `eq.${userId}`);
+  if (username !== undefined) query.append("username", `eq.${username}`);
+  if (from !== undefined) query.append("sent_at", `gte.${from}`);
+  if (to !== undefined) query.append("sent_at", `lte.${to}`);
 
-  addCondition("telegram_chat_id", "=", chatId);
-  addCondition("telegram_user_id", "=", userId);
-  addCondition("username", "=", username);
-  addCondition("sent_at", ">=", from);
-  addCondition("sent_at", "<=", to);
+  query.append("order", "sent_at.asc,id.asc");
+  query.append("limit", String(limit));
+  query.append("offset", String(offset));
 
-  const where = conditions.length ? `where ${conditions.join(" and ")}` : "";
+  const response = await fetch(
+    `${config.supabaseUrl}/rest/v1/telegram_messages?${query}`,
+    {
+      headers: {
+        apikey: config.supabaseServiceRoleKey,
+        Authorization: `Bearer ${config.supabaseServiceRoleKey}`,
+      },
+    },
+  );
 
-  values.push(limit, offset);
-  const sql = `select * from telegram_messages ${where} order by sent_at, id limit $${
-    values.length - 1
-  } offset $${values.length}`;
-
-  const client = new pg.Client({ connectionString: config.databaseUrl });
-  await client.connect();
-
-  try {
-    const result = await client.query(sql, values);
-    return result.rows;
-  } finally {
-    await client.end();
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch telegram messages: ${response.status} ${await response.text()}`,
+    );
   }
+
+  return await response.json();
 };

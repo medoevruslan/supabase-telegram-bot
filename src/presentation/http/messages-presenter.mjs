@@ -3,13 +3,13 @@ const presentMessage = (row) => ({
   telegramMessageId: row.telegram_message_id,
   telegramChatId: row.telegram_chat_id,
   message: row.message,
-  sentAt: row.sent_at.toISOString(),
+  sentAt: new Date(row.sent_at).toISOString(),
   telegramUserId: row.telegram_user_id,
   username: row.username,
   firstName: row.first_name,
   lastName: row.last_name,
-  createdAt: row.created_at.toISOString(),
-  updatedAt: row.updated_at.toISOString(),
+  createdAt: new Date(row.created_at).toISOString(),
+  updatedAt: new Date(row.updated_at).toISOString(),
 });
 
 export const messagesPresenter = {
