@@ -31,6 +31,10 @@
     "dev": {
       "description": "Run everything: start Supabase, open a tunnel (ngrok by default, TUNNEL=cloudflared to switch), write the webhook URL to functions/.env, serve Edge Functions and register the Telegram webhook. Ctrl+C stops the tunnel and functions",
       "command": "deno run --allow-net --allow-read=functions --allow-write=functions --allow-env --allow-run=deno,supabase,docker,ngrok,cloudflared scripts/dev.ts"
+    },
+      "dev:reset": {
+      "description": "Stop all cantainers and clean up all connected volumes",
+      "command": "supabase stop --no-backup"
     }
   },
   "lint": {
